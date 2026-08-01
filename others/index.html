@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2D6A4F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="rotiplan">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="rotiplan">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEq0lEQVR4nO3dwZHcNhBAUcyWkvFBTkWOQ47HG4c3Fe3B4UgHeVSzFMkBSZBA//7vrhkS+NUDslS1t9LR569fvvf8fp3j/fXt1uu7L/ti483tqshP/RIj1pwz4z7lgw1ZNc4Iu+kHGrL2aBl2kw8yZLXQIuyXox9gzGqlRUuHgjZmtXa0qV0j3pB1hT1HkM0T2ph1lT2tbQramHW1rc1VB23M6mVLe1VBG7N6q23wadDGrFHUtHj4PbQ0ktWgnc4azbMmF4M2Zo1qrc3ZoI1Zo1tq1DO0UH4L2umsKOZadUIL5UPQTmdFM23WCS2UX0E7nRXVY7tOaKEYtFBeSvG4ofjuDTuhhWLQQjFooRi0UG4+EIrECS0UgxaKQQvFoIVi0EIxaKEYtFAMWigGLRSDFopBC8WghWLQQvnU+wJovv3z7x9b/82ff//13xnXkpH/ffSAPfHWMvJ9DHqjMyNeYtz1DLpCj4iXGPc6g14xUshThj3PoGeMHPKUYX9k0A8ihTxl2D/5Hvp/kWMuJf71t5J+QhNDyDytU09oYsylcO+rRtqg6ZtOv78l6Y4cGTc60xEk1YTOGHMpue47TdCZNnVOlvtPEXSWzXwmwzrgg86wiVvQ1wMftHJBB02fRnuR1wUbNHnTWqCuDzJo6ma1RlwnZNDKCxc0ceqcibZeqKBpm3MV0rqhgpYwQZOmTA+U9cMELZUCCZoyXXojrCMiaOkufNCEqTKS6OsZPmjpkUELJXTQ0X8eRxV5XUMHLU0ZtFDCBh35ZzGCqOsbNmhpjkELxaCFYtBCCRl01AeWaCKuc8igpSUGLRSDFopBC8WghWLQQjFooRi0UAxaKAYtFIMWikELJWTQmf6QZE8R1zlk0NISgxaKQQvFoIUSNuiIDyyRRF3fsEFLcwxaKKGDjvqzOLrI6xo6aGnKoIUSPujIP48jir6e4YOWHiGCjj5VRkFYR0TQ0h0maMJ06YmyfpigpVJgQVOmzNVI64YKuhTW5lyBtl64oJUbMmja1DkLcZ2QQZfC3KyWqOuDDboU7qYdRV4XdNDKBx80eRrtQV8PfNCl8DexVoZ1SBF0KTk2c02W+08TdCl5NnUq033fPn/98r33RfQQ8Y9KbpUp5LtUE/oRfbPp97ckbdClcDedel810h45pghHkMwh36We0I+ixxD9+ltxQs+INK0N+SODXjFy2IY8z6ArjBS2Ia8z6I16xG3E9Qz6gDPjNuJ9DLqxPZEbbzsGLRTfQwvFoIVi0EIxaKEYtFAMWigGLRSDFopBC8WghWLQQjFooby8v77del+E1ML769vNCS0UgxaKQQvFoIXyUsrPw3TvC5GOuDfshBaKQQvlV9AeOxTVY7tOaKF8CNoprWimzTqhhfJb0E5pRTHXqhNaKLNBO6U1uqVGFye0UWtUa22uHjmMWqN51qRnaKE8DdoprVHUtFg1oY1avdU2WH3kMGr1sqW9TWdoo9bVtja3+aHQqHWVPa0ditO/z6IzHBmah17bOa3V2tGmDr+HNmq10qKlpjF6BNEeLYfiKdPVsFXjjF/3U48Lhq05Zx5TLzv/GnduVz1rdX2gM3Kmni8KfgBZ4J+rEiIKuQAAAABJRU5ErkJggg==">
+<title>rotiplan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F3;--surface:#FFF;--border:#E8E5DF;--text:#1A1A18;--muted:#7A7870;
+  --accent:#2D6A4F;--al:#EAF2EE;--warn:#B5590A;--wl:#FEF3EA;
+  --tag-b:#E8F0FE;--tag-l:#FEF3EA;--tag-d:#F0EBFE;--tag-s:#E8F5E9;
+  --r:10px;--sh:0 1px 4px rgba(0,0,0,.07);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5;padding-bottom:calc(60px + var(--safe-bottom));}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:100;}
+.logo{font-size:16px;font-weight:600;letter-spacing:-.3px}.logo span{color:var(--accent)}
+.hdate{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:var(--safe-bottom);}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;border:none;background:none;color:var(--muted);font-size:10px;font-family:'DM Sans',sans-serif;cursor:pointer;gap:3px;font-weight:500;transition:color .15s;}
+.bnav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.bnav-btn.active{color:var(--accent)}
+.bnav-btn.active svg{stroke:var(--accent)}
+
+/* PAGES */
+.page{display:none;padding:16px;max-width:700px;margin:0 auto}.page.active{display:block}
+.ptitle{font-size:17px;font-weight:600;margin-bottom:3px}.psub{color:var(--muted);font-size:12px;margin-bottom:16px}
+
+/* TOTALS BAR */
+.totals-bar{background:var(--accent);border-radius:var(--r);padding:12px 16px;display:flex;gap:0;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+.ti{color:white;flex:1;min-width:80px}.ti-label{font-size:9px;text-transform:uppercase;letter-spacing:.5px;opacity:.75}.ti-val{font-size:18px;font-weight:600}
+.regen-btn{background:white;color:var(--accent);border:none;padding:7px 14px;border-radius:20px;font-weight:600;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+
+/* MEAL CARDS */
+.day-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+@media(max-width:400px){.day-grid{grid-template-columns:1fr}}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px;box-shadow:var(--sh)}
+.mc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mc-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.mc-time{font-size:10px;font-family:'DM Mono',monospace;background:var(--bg);padding:2px 6px;border-radius:20px;color:var(--muted)}
+.mc-name{font-size:14px;font-weight:600;margin-bottom:5px;line-height:1.3}
+.mc-macros{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.mpill{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500}
+.mpill.p{background:var(--al);color:var(--accent)}
+.mpill.c{background:var(--wl);color:var(--warn)}
+.mc-ing{font-size:11px;color:var(--muted);line-height:1.4}
+.swap-btn{background:none;border:1px solid var(--border);color:var(--muted);font-size:10px;padding:3px 8px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px}
+.swap-btn:active{border-color:var(--accent);color:var(--accent)}
+
+/* PREP BOX */
+.prep-box{background:var(--wl);border:1px solid #F2C89A;border-radius:var(--r);padding:13px 16px;margin-bottom:16px}
+.prep-title{font-size:12px;font-weight:600;color:var(--warn);margin-bottom:8px}
+.prep-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.prep-list li{font-size:12px;display:flex;align-items:flex-start;gap:6px}
+
+/* WEEKLY */
+.week-scroll{overflow-x:auto;padding-bottom:8px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+.week-row{display:flex;gap:8px;min-width:600px}
+.day-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;flex:1;min-width:80px}
+.dc-head{background:var(--bg);padding:8px;text-align:center;border-bottom:1px solid var(--border)}
+.dc-name{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.day-col.today .dc-head{background:var(--al)}.day-col.today .dc-name{color:var(--accent)}
+.wm{padding:6px 8px;border-bottom:1px solid var(--border);font-size:10px}
+.wm:last-child{border-bottom:none}
+.wm-type{font-size:8px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:1px}
+.wm-name{font-weight:500;line-height:1.3}
+.wm-p{background:var(--al);color:var(--accent)}
+
+/* BROWSE */
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.fb{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.fb.active{background:var(--accent);color:white;border-color:var(--accent)}
+.search-input{width:100%;padding:9px 14px;border:1px solid var(--border);border-radius:var(--r);font-size:13px;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;margin-bottom:12px}
+.search-input:focus{border-color:var(--accent)}
+.meal-count{font-size:12px;color:var(--muted);margin-bottom:10px}
+
+/* MEAL CARDS BROWSE */
+.browse-grid{display:grid;gap:8px}
+.bcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;box-shadow:var(--sh);display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start}
+.bcard-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.bcard-ing{font-size:11px;color:var(--muted);line-height:1.4;grid-column:1/-1}
+.bcard-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;grid-column:1/-1}
+.type-badge{font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+.type-badge.breakfast{background:var(--tag-b);color:#1A56DB}
+.type-badge.lunch{background:var(--tag-l);color:var(--warn)}
+.type-badge.dinner{background:var(--tag-d);color:#6B21A8}
+.type-badge.snack{background:var(--tag-s);color:#166534}
+.ppill{font-size:10px;font-family:'DM Mono',monospace;padding:2px 6px;border-radius:20px}
+.ppill.p{background:var(--al);color:var(--accent)}
+.ppill.c{background:var(--wl);color:var(--warn)}
+.ppill.t{background:var(--bg);color:var(--muted)}
+
+/* GROCERY */
+.cost-bar{background:var(--accent);border-radius:var(--r);padding:12px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.cb-item .cb-label{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.7)}
+.cb-item .cb-val{font-size:17px;font-weight:600;color:white}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:10px}
+.gcard-title{font-size:12px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.gi{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.gi:last-child{border-bottom:none}
+.gi input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);flex-shrink:0}
+.gi-name{font-size:13px;flex:1}
+.gi-qty{font-size:10px;font-family:'DM Mono',monospace;color:var(--muted)}
+.gi-cost{font-size:10px;color:var(--warn);font-family:'DM Mono',monospace}
+.gi.checked .gi-name{text-decoration:line-through;color:var(--muted)}
+
+/* INSTALL BANNER */
+.install-banner{background:var(--al);border:1px solid #B7D9C9;border-radius:var(--r);padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.ib-text{flex:1;font-size:12px;color:var(--accent)}
+.ib-text strong{display:block;font-size:13px;margin-bottom:2px}
+.ib-btn{background:var(--accent);color:white;border:none;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">roti<span>plan</span></div>
+  <div class="hdate" id="hdate"></div>
+</header>
+
+<!-- PAGES -->
+<div class="page active" id="page-today">
+  <div class="ptitle">Today's Plan</div>
+  <div class="psub" id="psub"></div>
+  <div id="installBanner" class="install-banner" style="display:none">
+    <div class="ib-text"><strong>Add to Home Screen</strong>Tap Share → "Add to Home Screen" to use as an app</div>
+    <button class="ib-btn" onclick="document.getElementById('installBanner').style.display='none'">Got it</button>
+  </div>
+  <div class="totals-bar">
+    <div class="ti"><div class="ti-label">Protein</div><div class="ti-val" id="tp">—</div></div>
+    <div class="ti"><div class="ti-label">Calories</div><div class="ti-val" id="tc">—</div></div>
+    <div class="ti"><div class="ti-label">Cook</div><div class="ti-val" id="tt">—</div></div>
+    <button class="regen-btn" onclick="generateDay()">↻ New Plan</button>
+  </div>
+  <div class="day-grid" id="dayGrid"></div>
+  <div class="prep-box">
+    <div class="prep-title">🌙 Tonight's Prep Reminders</div>
+    <ul class="prep-list" id="prepList"></ul>
+  </div>
+</div>
+
+<div class="page" id="page-week">
+  <div class="ptitle">Weekly Planner</div>
+  <div class="psub">Scroll sideways to see all 7 days</div>
+  <div class="week-scroll"><div class="week-row" id="weekRow"></div></div>
+  <button onclick="generateWeek()" style="display:block;margin:0 auto;background:var(--accent);color:white;border:none;padding:10px 24px;border-radius:20px;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif">↻ New Week</button>
+</div>
+
+<div class="page" id="page-browse">
+  <div class="ptitle">Browse Meals</div>
+  <div class="psub">195 meals — all induction-friendly</div>
+  <div class="filter-bar">
+    <button class="fb active" onclick="setFilter('all',this)">All</button>
+    <button class="fb" onclick="setFilter('breakfast',this)">Breakfast</button>
+    <button class="fb" onclick="setFilter('lunch',this)">Lunch</button>
+    <button class="fb" onclick="setFilter('dinner',this)">Dinner</button>
+    <button class="fb" onclick="setFilter('snack',this)">Snack</button>
+  </div>
+  <input class="search-input" type="search" placeholder="Search by meal or ingredient…" oninput="renderBrowse()" id="searchQ">
+  <div class="meal-count" id="mealCount"></div>
+  <div id="browseGrid"></div>
+</div>
+
+<div class="page" id="page-grocery">
+  <div class="ptitle">Monthly Grocery</div>
+  <div class="psub">Tick off as you shop • ₹8,000/month budget</div>
+  <div class="cost-bar">
+    <div class="cb-item"><div class="cb-label">Budget</div><div class="cb-val">₹8,000</div></div>
+    <div class="cb-item"><div class="cb-label">Est. Spend</div><div class="cb-val">₹6,400</div></div>
+    <div class="cb-item"><div class="cb-label">Buffer</div><div class="cb-val">₹1,600</div></div>
+  </div>
+  <div id="groceryList"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" onclick="showPage('today',this)">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Today
+  </button>
+  <button class="bnav-btn" onclick="showPage('week',this)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Week
+  </button>
+  <button class="bnav-btn" onclick="showPage('browse',this)">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Browse
+  </button>
+  <button class="bnav-btn" onclick="showPage('grocery',this)">
+    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Grocery
+  </button>
+</nav>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const meals = [
+// BREAKFAST (45)
+{t:'breakfast',n:'Sattu drink + eggs',i:'Sattu, lemon, salt, eggs',p:35,cal:320,m:5},
+{t:'breakfast',n:'Overnight oats',i:'Oats, water, banana',p:12,cal:280,m:0},
+{t:'breakfast',n:'Boiled eggs + banana',i:'Eggs, banana',p:25,cal:260,m:5},
+{t:'breakfast',n:'Egg bhurji + roti',i:'Eggs, onion, tomato',p:28,cal:380,m:10},
+{t:'breakfast',n:'Moong dal chilla',i:'Moong dal, onion, chili',p:18,cal:260,m:10},
+{t:'breakfast',n:'Besan chilla',i:'Besan, onion, tomato, chili',p:16,cal:240,m:10},
+{t:'breakfast',n:'Poha',i:'Poha, peanuts, onion',p:10,cal:220,m:10},
+{t:'breakfast',n:'Upma',i:'Sooji, veggies, mustard seeds',p:8,cal:200,m:10},
+{t:'breakfast',n:'Masala oats',i:'Oats, onion, tomato, jeera, veggies',p:10,cal:220,m:10},
+{t:'breakfast',n:'Oats upma',i:'Oats, onion, mustard seeds, veggies',p:10,cal:210,m:10},
+{t:'breakfast',n:'Dalia (savory)',i:'Broken wheat, onion, tomato, veggies',p:10,cal:220,m:15},
+{t:'breakfast',n:'Dalia (sweet)',i:'Broken wheat, banana, jaggery',p:8,cal:240,m:15},
+{t:'breakfast',n:'Peanut butter roti',i:'Roti, peanut butter, banana',p:15,cal:360,m:3},
+{t:'breakfast',n:'Sattu roti',i:'Atta, sattu, ajwain, onion',p:20,cal:340,m:15},
+{t:'breakfast',n:'Aloo paratha',i:'Atta, potato, ajwain',p:10,cal:380,m:15},
+{t:'breakfast',n:'Methi paratha',i:'Atta, methi leaves, ajwain',p:9,cal:320,m:15},
+{t:'breakfast',n:'Egg paratha',i:'Atta, egg, onion, chili',p:22,cal:400,m:12},
+{t:'breakfast',n:'Egg + roti roll',i:'Roti, fried egg, onion, chutney',p:24,cal:380,m:10},
+{t:'breakfast',n:'Bread + egg omelette',i:'Bread, egg, onion, tomato',p:20,cal:340,m:8},
+{t:'breakfast',n:'Jhal mudi',i:'Puffed rice, potato, onion, mustard oil',p:5,cal:180,m:5},
+{t:'breakfast',n:'Boiled chana chaat',i:'Chana, onion, tomato, lemon',p:12,cal:200,m:5},
+{t:'breakfast',n:'Sprouted moong mixture',i:'Sprouted moong, onion, tomato, lemon',p:14,cal:180,m:5},
+{t:'breakfast',n:'Banana + sattu shake',i:'Banana, sattu, water',p:14,cal:280,m:3},
+{t:'breakfast',n:'Leftover rice + curd',i:'Rice, lactose-free curd, salt',p:8,cal:240,m:2},
+{t:'breakfast',n:'Peanut chaat + eggs',i:'Peanuts, onion, lemon, boiled eggs',p:28,cal:360,m:5},
+{t:'breakfast',n:'Rava idli',i:'Sooji, curd, mustard seeds',p:10,cal:220,m:15},
+{t:'breakfast',n:'Onion paratha',i:'Atta, onion, green chili, ajwain',p:9,cal:330,m:15},
+{t:'breakfast',n:'Gobhi paratha',i:'Atta, cauliflower, ajwain, spices',p:9,cal:340,m:15},
+{t:'breakfast',n:'Palak paratha',i:'Atta, spinach, spices',p:10,cal:320,m:15},
+{t:'breakfast',n:'Pyaaz poha',i:'Poha, onion, peanuts, lemon',p:10,cal:220,m:10},
+{t:'breakfast',n:'Vegetable poha',i:'Poha, peas, potato, peanuts',p:10,cal:230,m:12},
+{t:'breakfast',n:'Egg poha',i:'Poha, scrambled egg, onion',p:22,cal:280,m:12},
+{t:'breakfast',n:'Sooji cheela',i:'Sooji, onion, green chili, curd',p:10,cal:220,m:10},
+{t:'breakfast',n:'Mix veg paratha',i:'Atta, mixed veggies, spices',p:10,cal:340,m:15},
+{t:'breakfast',n:'Bread upma',i:'Bread pieces, onion, mustard seeds, veggies',p:8,cal:220,m:10},
+{t:'breakfast',n:'Bread poha',i:'Bread, mustard seeds, onion, peanuts',p:8,cal:210,m:8},
+{t:'breakfast',n:'Oats chilla',i:'Oats, besan, onion, chili',p:14,cal:240,m:10},
+{t:'breakfast',n:'Peanut butter + banana shake',i:'Peanut butter, banana, water',p:10,cal:280,m:3},
+{t:'breakfast',n:'Rajma paratha',i:'Atta, leftover rajma filling, spices',p:16,cal:360,m:15},
+{t:'breakfast',n:'Egg salad + bread',i:'Boiled eggs, onion, lemon, bread',p:24,cal:320,m:5},
+{t:'breakfast',n:'Vermicelli upma',i:'Vermicelli, onion, mustard seeds, veggies',p:8,cal:220,m:12},
+{t:'breakfast',n:'Rice flakes + milk',i:'Poha, lactose-free milk, banana',p:10,cal:250,m:5},
+{t:'breakfast',n:'Sattu paratha',i:'Atta, sattu, onion, green chili',p:20,cal:350,m:15},
+{t:'breakfast',n:'Besan + egg chilla',i:'Besan, egg, onion, tomato',p:22,cal:280,m:10},
+{t:'breakfast',n:'Paneer bhurji + roti',i:'Paneer (lactose-free), capsicum, onion',p:25,cal:380,m:12},
+
+// LUNCH (60)
+{t:'lunch',n:'Chicken rice',i:'Chicken, rice, spices',p:45,cal:520,m:10},
+{t:'lunch',n:'Chicken fried rice',i:'Rice, chicken, egg, soy sauce, veggies',p:42,cal:510,m:20},
+{t:'lunch',n:'Chicken chilly',i:'Chicken, capsicum, onion, soy sauce',p:40,cal:420,m:20},
+{t:'lunch',n:'Chicken pulao',i:'Chicken, rice, whole spices',p:40,cal:500,m:30},
+{t:'lunch',n:'Chicken soup + roti',i:'Chicken, veggies, pepper',p:38,cal:380,m:25},
+{t:'lunch',n:'Chicken + roti + salad',i:'Chicken, roti, onion, lemon',p:42,cal:480,m:10},
+{t:'lunch',n:'Rajma chawal',i:'Rajma, rice',p:22,cal:440,m:10},
+{t:'lunch',n:'Chole chawal',i:'Chole, rice',p:20,cal:420,m:10},
+{t:'lunch',n:'Dal chawal',i:'Any dal, rice, tadka',p:18,cal:380,m:10},
+{t:'lunch',n:'Soyabean rice',i:'Soya chunks, rice, onion, tomato',p:35,cal:460,m:20},
+{t:'lunch',n:'Veg fried rice',i:'Rice, mixed veggies, egg, soy sauce',p:18,cal:400,m:15},
+{t:'lunch',n:'Egg fried rice',i:'Rice, eggs, onion, soy sauce',p:25,cal:440,m:15},
+{t:'lunch',n:'Veg biryani',i:'Rice, mixed veggies, whole spices',p:12,cal:420,m:30},
+{t:'lunch',n:'Peas pulao',i:'Rice, peas, jeera, whole spices',p:12,cal:380,m:20},
+{t:'lunch',n:'Tomato rice',i:'Rice, tomato, mustard seeds, curry leaves',p:8,cal:340,m:15},
+{t:'lunch',n:'Peanut rice',i:'Rice, peanuts, curry leaves',p:15,cal:420,m:10},
+{t:'lunch',n:'Jeera rice + dal',i:'Rice, jeera, any dal',p:18,cal:380,m:15},
+{t:'lunch',n:'Lemon rice',i:'Rice, lemon, mustard seeds, peanuts',p:10,cal:360,m:10},
+{t:'lunch',n:'Curd rice',i:'Rice, lactose-free curd, mustard seeds',p:8,cal:320,m:5},
+{t:'lunch',n:'Egg curry + rice',i:'Eggs, onion, tomato, rice',p:30,cal:460,m:15},
+{t:'lunch',n:'Palak paneer + roti',i:'Spinach, paneer, roti',p:22,cal:420,m:25},
+{t:'lunch',n:'Paneer shimla mirch + roti',i:'Paneer, capsicum, onion, roti',p:22,cal:400,m:20},
+{t:'lunch',n:'Mushroom masala + roti',i:'Mushroom, onion, tomato, roti',p:10,cal:320,m:20},
+{t:'lunch',n:'Aloo chokha + roti',i:'Boiled potato, mustard oil, onion, chili',p:8,cal:340,m:15},
+{t:'lunch',n:'Aloo sabzi + roti',i:'Potato, onion, jeera, roti',p:10,cal:360,m:15},
+{t:'lunch',n:'Mixed veg sabzi + roti',i:'Seasonal veggies, roti',p:8,cal:300,m:20},
+{t:'lunch',n:'Baingan bharta + roti',i:'Brinjal, onion, tomato',p:8,cal:300,m:20},
+{t:'lunch',n:'Aloo gobi + roti',i:'Potato, cauliflower, spices',p:9,cal:320,m:20},
+{t:'lunch',n:'Pao bhaji',i:'Pav, potato, mixed veggies, masala',p:10,cal:420,m:25},
+{t:'lunch',n:'Chowmein',i:'Noodles, mixed veggies, soy sauce',p:10,cal:360,m:20},
+{t:'lunch',n:'Pasta',i:'Pasta, onion, tomato, capsicum, spices',p:10,cal:380,m:20},
+{t:'lunch',n:'Palak dal + rice',i:'Spinach, moong dal, rice',p:18,cal:380,m:20},
+{t:'lunch',n:'Besan kadhi + rice',i:'Besan, water, mustard seeds, rice',p:12,cal:360,m:20},
+{t:'lunch',n:'Lobia curry + rice',i:'Lobia, rice',p:20,cal:400,m:20},
+{t:'lunch',n:'Khichdi',i:'Rice, moong dal, ghee, turmeric',p:16,cal:360,m:20},
+{t:'lunch',n:'Masoor dal + rice',i:'Masoor dal, rice',p:18,cal:360,m:15},
+{t:'lunch',n:'Mixed dal + rice',i:'2-3 dals mixed, rice',p:22,cal:400,m:15},
+{t:'lunch',n:'Soya chunks + roti',i:'Soya, onion, tomato, roti',p:35,cal:420,m:20},
+{t:'lunch',n:'Egg + rajma combo',i:'Boiled eggs, rajma, rice',p:38,cal:480,m:10},
+{t:'lunch',n:'Aloo matar + roti',i:'Potato, peas, onion, tomato, roti',p:10,cal:360,m:20},
+{t:'lunch',n:'Palak aloo + roti',i:'Spinach, potato, roti',p:10,cal:320,m:20},
+{t:'lunch',n:'Methi aloo + roti',i:'Methi leaves, potato, roti',p:10,cal:300,m:15},
+{t:'lunch',n:'Paneer bhurji + roti',i:'Paneer, onion, capsicum, tomato',p:22,cal:400,m:15},
+{t:'lunch',n:'Egg bhurji + roti',i:'Eggs, onion, tomato, roti',p:28,cal:380,m:10},
+{t:'lunch',n:'Chana masala + rice',i:'Chana, onion, tomato, rice',p:18,cal:420,m:20},
+{t:'lunch',n:'Moong dal khichdi',i:'Moong dal, rice, ghee, veggies',p:18,cal:360,m:20},
+{t:'lunch',n:'Dalia khichdi',i:'Broken wheat, moong dal, veggies',p:14,cal:300,m:20},
+{t:'lunch',n:'Tinda sabzi + roti',i:'Tinda, onion, spices, roti',p:6,cal:280,m:15},
+{t:'lunch',n:'Lauki sabzi + roti',i:'Bottle gourd, onion, spices, roti',p:6,cal:260,m:15},
+{t:'lunch',n:'Karela sabzi + roti',i:'Bitter gourd, onion, spices, roti',p:5,cal:260,m:20},
+{t:'lunch',n:'Mushroom fried rice',i:'Rice, mushroom, soy sauce, egg',p:14,cal:380,m:20},
+{t:'lunch',n:'Soya keema + roti',i:'Soya granules, onion, tomato, peas, roti',p:30,cal:420,m:20},
+{t:'lunch',n:'Egg keema + roti',i:'Boiled eggs chopped, onion, tomato, peas',p:28,cal:380,m:15},
+{t:'lunch',n:'Rajma wrap',i:'Roti, rajma, onion, chutney',p:20,cal:380,m:5},
+{t:'lunch',n:'Chicken wrap',i:'Roti, chicken, onion, chutney',p:40,cal:460,m:5},
+{t:'lunch',n:'Chole wrap',i:'Roti, chole, onion, chutney',p:18,cal:360,m:5},
+{t:'lunch',n:'Tamarind rice',i:'Rice, tamarind, mustard seeds, peanuts',p:10,cal:360,m:15},
+{t:'lunch',n:'Coconut rice',i:'Rice, coconut (dry), mustard seeds',p:6,cal:360,m:10},
+{t:'lunch',n:'Vegetable khichdi',i:'Rice, moong dal, mixed veggies',p:16,cal:340,m:20},
+{t:'lunch',n:'Besan roti + aloo sabzi',i:'Besan roti, potato sabzi',p:12,cal:360,m:20},
+
+// DINNER (50)
+{t:'dinner',n:'Dal roti',i:'Any dal, roti',p:18,cal:340,m:15},
+{t:'dinner',n:'Rajma roti',i:'Rajma, roti',p:22,cal:380,m:10},
+{t:'dinner',n:'Chole roti',i:'Chole, roti',p:20,cal:360,m:10},
+{t:'dinner',n:'Chole dahi chaat',i:'Chole, curd, onion, chaat masala',p:18,cal:320,m:10},
+{t:'dinner',n:'Chicken roti + salad',i:'Chicken, roti, onion, lemon',p:42,cal:480,m:10},
+{t:'dinner',n:'Egg bhurji + roti',i:'Eggs, onion, tomato',p:28,cal:360,m:10},
+{t:'dinner',n:'Egg omelette + roti',i:'Eggs, onion, tomato, roti',p:26,cal:340,m:10},
+{t:'dinner',n:'Egg curry + roti',i:'Eggs, onion, tomato, roti',p:30,cal:400,m:15},
+{t:'dinner',n:'Soya chunks curry + roti',i:'Soya, onion, tomato',p:35,cal:400,m:20},
+{t:'dinner',n:'Palak paneer + roti',i:'Spinach, paneer, roti',p:22,cal:400,m:25},
+{t:'dinner',n:'Paneer shimla mirch + roti',i:'Paneer, capsicum, onion',p:22,cal:380,m:20},
+{t:'dinner',n:'Mushroom masala + roti',i:'Mushroom, onion, tomato',p:10,cal:300,m:20},
+{t:'dinner',n:'Aloo chokha + roti',i:'Boiled potato, mustard oil, onion',p:8,cal:320,m:15},
+{t:'dinner',n:'Aloo sabzi + roti',i:'Potato, onion, jeera',p:10,cal:340,m:15},
+{t:'dinner',n:'Mixed veg sabzi + roti',i:'Seasonal veggies, roti',p:8,cal:280,m:20},
+{t:'dinner',n:'Baingan bharta + roti',i:'Brinjal, onion, tomato',p:8,cal:280,m:20},
+{t:'dinner',n:'Aloo gobi + roti',i:'Potato, cauliflower, spices',p:9,cal:300,m:20},
+{t:'dinner',n:'Methi sabzi + roti',i:'Methi leaves, potato',p:10,cal:280,m:15},
+{t:'dinner',n:'Palak dal + roti',i:'Spinach, dal, roti',p:18,cal:340,m:20},
+{t:'dinner',n:'Khichdi',i:'Rice, moong dal, ghee',p:16,cal:340,m:20},
+{t:'dinner',n:'Dal makhani (no cream)',i:'Whole urad dal, rajma, tomato',p:22,cal:380,m:30},
+{t:'dinner',n:'Pao bhaji',i:'Pav, potato, mixed veggies, masala',p:10,cal:400,m:25},
+{t:'dinner',n:'Chowmein',i:'Noodles, veggies, soy sauce',p:10,cal:340,m:20},
+{t:'dinner',n:'Pasta',i:'Pasta, tomato, capsicum, spices',p:10,cal:360,m:20},
+{t:'dinner',n:'Pizza (outside base)',i:'Pizza base, tomato sauce, veggies',p:12,cal:420,m:15},
+{t:'dinner',n:'Veg biryani',i:'Rice, veggies, whole spices',p:12,cal:400,m:30},
+{t:'dinner',n:'Chicken fried rice',i:'Rice, chicken, egg, soy sauce',p:42,cal:500,m:20},
+{t:'dinner',n:'Tomato egg curry + rice',i:'Eggs, tomato, onion, rice',p:28,cal:420,m:15},
+{t:'dinner',n:'Chicken soup + roti',i:'Chicken, veggies, pepper',p:38,cal:380,m:25},
+{t:'dinner',n:'Lobia curry + roti',i:'Lobia, onion, tomato, roti',p:20,cal:360,m:20},
+{t:'dinner',n:'Aloo matar + roti',i:'Potato, peas, onion, tomato',p:10,cal:340,m:20},
+{t:'dinner',n:'Palak aloo + roti',i:'Spinach, potato, roti',p:10,cal:300,m:20},
+{t:'dinner',n:'Soya keema + roti',i:'Soya granules, onion, tomato, peas',p:30,cal:400,m:20},
+{t:'dinner',n:'Paneer bhurji + roti',i:'Paneer, onion, capsicum, tomato',p:22,cal:380,m:15},
+{t:'dinner',n:'Egg keema + roti',i:'Eggs chopped, onion, tomato, peas',p:28,cal:360,m:15},
+{t:'dinner',n:'Rajma wrap',i:'Roti, rajma, onion, chutney',p:20,cal:360,m:5},
+{t:'dinner',n:'Chicken wrap',i:'Roti, chicken, onion, chutney',p:40,cal:460,m:5},
+{t:'dinner',n:'Besan kadhi + rice',i:'Besan, water, mustard, rice',p:12,cal:340,m:20},
+{t:'dinner',n:'Mixed dal + roti',i:'2-3 dals mixed, roti',p:22,cal:360,m:15},
+{t:'dinner',n:'Dalia khichdi',i:'Broken wheat, moong dal, veggies',p:14,cal:300,m:20},
+{t:'dinner',n:'Lauki sabzi + roti',i:'Bottle gourd, onion, spices',p:6,cal:260,m:15},
+{t:'dinner',n:'Tinda sabzi + roti',i:'Tinda, onion, spices',p:6,cal:260,m:15},
+{t:'dinner',n:'Karela sabzi + roti',i:'Bitter gourd, onion',p:5,cal:240,m:20},
+{t:'dinner',n:'Chole wrap',i:'Roti, chole, onion, chutney',p:18,cal:340,m:5},
+{t:'dinner',n:'Chana masala + roti',i:'Chana, onion, tomato, roti',p:18,cal:380,m:20},
+{t:'dinner',n:'Mushroom fried rice',i:'Rice, mushroom, soy sauce, egg',p:14,cal:360,m:20},
+{t:'dinner',n:'Egg + dal combo',i:'Dal, boiled eggs on top, tadka',p:32,cal:380,m:15},
+{t:'dinner',n:'Sarson ka saag + makki roti',i:'Mustard leaves, makki atta',p:10,cal:340,m:30},
+{t:'dinner',n:'Kaddu sabzi + roti',i:'Pumpkin, onion, spices, roti',p:5,cal:280,m:15},
+{t:'dinner',n:'Chicken keema + roti',i:'Chicken mince, onion, tomato, peas',p:42,cal:460,m:25},
+
+// SNACKS (40)
+{t:'snack',n:'Roasted peanuts',i:'Peanuts, salt',p:10,cal:180,m:0},
+{t:'snack',n:'Sattu drink',i:'Sattu, water, lemon',p:12,cal:140,m:2},
+{t:'snack',n:'Boiled egg',i:'Egg, salt',p:6,cal:70,m:0},
+{t:'snack',n:'Banana + peanut butter',i:'Banana, peanut butter',p:8,cal:200,m:1},
+{t:'snack',n:'Roasted chana',i:'Chana, salt',p:10,cal:150,m:0},
+{t:'snack',n:'Peanut chaat',i:'Peanuts, onion, lemon, tomato',p:10,cal:190,m:5},
+{t:'snack',n:'Jhal mudi',i:'Puffed rice, potato, mustard oil, onion',p:5,cal:160,m:5},
+{t:'snack',n:'Boiled chana chaat',i:'Chana, onion, tomato, lemon',p:12,cal:170,m:5},
+{t:'snack',n:'Sprouted moong mixture',i:'Sprouted moong, onion, tomato, lemon',p:14,cal:160,m:5},
+{t:'snack',n:'Chole dahi chaat',i:'Chole, curd, onion, chaat masala',p:18,cal:200,m:5},
+{t:'snack',n:'Murmura chaat',i:'Puffed rice, onion, tomato, chili',p:4,cal:130,m:5},
+{t:'snack',n:'Fruit (banana/apple/papaya)',i:'Fruit',p:1,cal:100,m:0},
+{t:'snack',n:'Sattu + jaggery balls',i:'Sattu, jaggery, ghee',p:10,cal:180,m:5},
+{t:'snack',n:'Leftover roti roll',i:'Roti, onion, chutney',p:8,cal:180,m:2},
+{t:'snack',n:'Cucumber + lemon + salt',i:'Cucumber, lemon',p:1,cal:30,m:2},
+{t:'snack',n:'Egg boil from thela',i:'Boiled egg, chaat masala, lemon',p:12,cal:80,m:0},
+{t:'snack',n:'Bread omelette (thela)',i:'Egg, bread, onion, chili',p:18,cal:280,m:0},
+{t:'snack',n:'Samosa',i:'Potato, peas, maida',p:4,cal:200,m:0},
+{t:'snack',n:'Kachori',i:'Moong/besan filling, maida',p:5,cal:220,m:0},
+{t:'snack',n:'Corn chaat (bhutta)',i:'Boiled corn, lemon, chaat masala',p:3,cal:120,m:0},
+{t:'snack',n:'Aloo tikki chaat',i:'Potato tikki, chole, chutneys',p:6,cal:250,m:0},
+{t:'snack',n:'Pav with dry bhaji',i:'Pav, leftover bhaji',p:6,cal:280,m:2},
+{t:'snack',n:'Roasted makhana',i:'Makhana, ghee, salt, spice',p:4,cal:100,m:5},
+{t:'snack',n:'Peanut butter + bread',i:'Bread, peanut butter',p:10,cal:260,m:1},
+{t:'snack',n:'Chivda (poha mix)',i:'Poha, peanuts, curry leaves',p:6,cal:200,m:0},
+{t:'snack',n:'Dry roasted soya chunks',i:'Soya chunks, salt, chili powder',p:15,cal:130,m:5},
+{t:'snack',n:'Moong dal namkeen',i:'Fried moong dal, salt',p:8,cal:180,m:0},
+{t:'snack',n:'Biscuits + chai',i:'Marie biscuits, tea',p:3,cal:140,m:0},
+{t:'snack',n:'Lassi (lactose-free curd)',i:'Curd, water, salt or jaggery',p:6,cal:100,m:2},
+{t:'snack',n:'Nimbu pani',i:'Lemon, water, sugar, salt',p:0,cal:60,m:3},
+{t:'snack',n:'Rajma wrap snack',i:'Small roti, rajma, onion',p:14,cal:260,m:3},
+{t:'snack',n:'Oats energy balls',i:'Oats, peanut butter, jaggery, banana',p:8,cal:200,m:10},
+{t:'snack',n:'Boiled corn + butter',i:'Corn, butter, salt, lemon',p:3,cal:180,m:10},
+{t:'snack',n:'Bread + egg + green chutney',i:'Bread, boiled egg, chutney',p:18,cal:260,m:5},
+{t:'snack',n:'Aloo chaat',i:'Boiled potato, onion, lemon, chaat masala',p:3,cal:150,m:5},
+{t:'snack',n:'Tomato + onion salad',i:'Tomato, onion, lemon, salt, chili',p:2,cal:40,m:3},
+{t:'snack',n:'Moong dal chilla (mini)',i:'Moong dal, onion, chili',p:12,cal:180,m:8},
+{t:'snack',n:'Besan laddoo',i:'Besan, ghee, jaggery',p:6,cal:220,m:15},
+{t:'snack',n:'Puffed rice + peanuts',i:'Murmura, peanuts, salt',p:8,cal:170,m:2},
+{t:'snack',n:'Paneer cubes + chaat masala',i:'Paneer (lactose-free), chaat masala, lemon',p:14,cal:160,m:2},
+];
+
+const grocery = [
+  {cat:'🌾 Grains & Staples',items:[
+    {n:'Rice',q:'5 kg',c:'₹250'},{n:'Atta (whole wheat)',q:'5 kg',c:'₹280'},
+    {n:'Poha',q:'500g',c:'₹40'},{n:'Sooji / Rava',q:'500g',c:'₹35'},
+    {n:'Dalia (broken wheat)',q:'500g',c:'₹40'},{n:'Oats',q:'1 kg',c:'₹120'},
+    {n:'Bread',q:'2 loaves/month',c:'₹80'},{n:'Noodles (chowmein)',q:'2 packets',c:'₹60'},
+    {n:'Pasta',q:'500g',c:'₹80'},{n:'Puffed rice (murmura)',q:'500g',c:'₹30'},
+    {n:'Makhana',q:'200g',c:'₹80'},{n:'Vermicelli',q:'200g',c:'₹30'},
+    {n:'Makki atta',q:'500g',c:'₹40'}
+  ]},
+  {cat:'🫘 Dals & Legumes',items:[
+    {n:'Moong dal',q:'1 kg',c:'₹120'},{n:'Masoor dal',q:'500g',c:'₹55'},
+    {n:'Toor dal',q:'500g',c:'₹60'},{n:'Urad dal (whole)',q:'500g',c:'₹70'},
+    {n:'Rajma',q:'1 kg',c:'₹150'},{n:'Chole (kabuli chana)',q:'1 kg',c:'₹130'},
+    {n:'Roasted chana',q:'500g',c:'₹50'},{n:'Lobia',q:'500g',c:'₹60'},
+    {n:'Soya chunks',q:'500g',c:'₹70'},{n:'Soya granules (keema)',q:'250g',c:'₹40'}
+  ]},
+  {cat:'🥚 Eggs & Chicken',items:[
+    {n:'Eggs',q:'90 (3 trays)',c:'₹540'},{n:'Chicken',q:'2–3 kg (weekly)',c:'₹1,100'},
+    {n:'Chicken mince (keema)',q:'500g × 2/month',c:'₹300'}
+  ]},
+  {cat:'🥜 Nuts, Seeds & Powders',items:[
+    {n:'Peanuts',q:'1 kg',c:'₹120'},{n:'Peanut butter',q:'1 jar (500g)',c:'₹200'},
+    {n:'Sattu',q:'1 kg',c:'₹80'},{n:'Besan',q:'1 kg',c:'₹65'}
+  ]},
+  {cat:'🥛 Dairy',items:[
+    {n:'Lactose-free curd',q:'Weekly as needed',c:'₹300'},{n:'Ghee',q:'250g',c:'₹200'},
+    {n:'Paneer (lactose-free)',q:'200g × 2',c:'₹200'},{n:'Lactose-free milk',q:'1 litre',c:'₹80'}
+  ]},
+  {cat:'🧅 Vegetables (buy weekly)',items:[
+    {n:'Onion',q:'2 kg/week',c:'₹300'},{n:'Tomato',q:'1 kg/week',c:'₹200'},
+    {n:'Potato',q:'1 kg/week',c:'₹120'},{n:'Capsicum',q:'500g/week',c:'₹120'},
+    {n:'Spinach / Palak',q:'As available',c:'₹80'},{n:'Methi leaves',q:'As available',c:'₹60'},
+    {n:'Brinjal / Baingan',q:'As available',c:'₹60'},{n:'Mushroom',q:'200g × 2',c:'₹120'},
+    {n:'Cauliflower / Peas',q:'Seasonal',c:'₹80'},{n:'Bottle gourd (Lauki)',q:'Seasonal',c:'₹40'},
+    {n:'Tinda',q:'Seasonal',c:'₹40'},{n:'Bitter gourd (Karela)',q:'Seasonal',c:'₹40'},
+    {n:'Pumpkin (Kaddu)',q:'Seasonal',c:'₹40'},{n:'Corn (bhutta)',q:'Seasonal',c:'₹40'},
+    {n:'Mustard leaves (Sarson)',q:'Seasonal',c:'₹50'}
+  ]},
+  {cat:'🍌 Fruits',items:[
+    {n:'Banana',q:'3–4 dozen/month',c:'₹200'},{n:'Apple / Papaya / Seasonal',q:'As available',c:'₹200'}
+  ]},
+  {cat:'🫙 Pantry & Oils',items:[
+    {n:'Mustard oil',q:'1 litre',c:'₹150'},{n:'Refined oil',q:'1 litre',c:'₹130'},
+    {n:'Soy sauce',q:'1 bottle',c:'₹60'},{n:'Tamarind chutney',q:'1 bottle',c:'₹50'},
+    {n:'Jaggery',q:'250g',c:'₹40'},{n:'Dry coconut',q:'100g',c:'₹40'},
+    {n:'Salt, turmeric, chili, coriander, cumin, garam masala, chaat masala, ajwain',q:'Monthly restock',c:'₹200'},
+    {n:'Pao bhaji masala',q:'1 packet',c:'₹30'},{n:'Tamarind',q:'100g',c:'₹30'}
+  ]},
+  {cat:'🛒 Packaged Snacks',items:[
+    {n:'Moong dal namkeen',q:'3–4 packets',c:'₹80'},{n:'Chivda / poha mix',q:'2 packets',c:'₹60'},
+    {n:'Marie / digestive biscuits',q:'2 packets',c:'₹70'},{n:'Roasted chana packets',q:'4 packets',c:'₹80'}
+  ]},
+];
+
+const prepMap = {
+  'rajma':['🫘 Soak rajma overnight (8+ hrs)'],
+  'chole':['🫘 Soak chole overnight (8+ hrs)'],
+  'urad dal':['🫘 Soak whole urad dal for 6–8 hrs'],
+  'lobia':['🫘 Soak lobia for 4–6 hrs'],
+  'moong dal chilla':['🌱 Soak moong dal 4 hrs, grind in morning'],
+  'sprouted moong':['🌱 Start sprouting moong in a wet cloth tonight'],
+  'overnight oats':['🥣 Soak oats in water/milk tonight'],
+  'dalia':['💧 Soak dalia 30 min before cooking'],
+  'sarson':['🥬 Blanch and puree sarson leaves tonight, reheat in morning'],
+  'chicken':['🍗 Marinate chicken tonight for better flavour'],
+};
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let activeFilter = 'all', currentDay = [];
+
+// ── UTILS ──────────────────────────────────────────────────────────────────
+const rand = arr => arr[Math.floor(Math.random()*arr.length)];
+const byType = t => meals.filter(m => m.t===t);
+
+// ── TODAY ──────────────────────────────────────────────────────────────────
+function generateDay(){
+  const b=rand(byType('breakfast')), l=rand(byType('lunch')), d=rand(byType('dinner')), s=rand(byType('snack'));
+  currentDay=[b,l,d,s];
+  const labels=['Breakfast','Lunch','Dinner','Snack'], times=['7–9 AM','12–2 PM','7–9 PM','Anytime'];
+  document.getElementById('dayGrid').innerHTML=currentDay.map((m,i)=>`
+    <div class="mc">
+      <div class="mc-head"><span class="mc-label">${labels[i]}</span><span class="mc-time">${times[i]}</span></div>
+      <div class="mc-name">${m.n}</div>
+      <div class="mc-macros"><span class="mpill p">${m.p}g protein</span><span class="mpill c">${m.cal} kcal</span></div>
+      <div class="mc-ing">${m.i}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:5px">⏱ ${m.m===0?'Ready-to-eat':m.m+' min cook'}</div>
+      <button class="swap-btn" onclick="swapMeal(${i})">↻ Swap</button>
+    </div>
+  `).join('');
+  document.getElementById('tp').textContent=currentDay.reduce((s,m)=>s+m.p,0)+'g';
+  document.getElementById('tc').textContent=currentDay.reduce((s,m)=>s+m.cal,0)+' kcal';
+  document.getElementById('tt').textContent=currentDay.reduce((s,m)=>s+m.m,0)+' min';
+  // prep reminders
+  const reminders=new Set();
+  reminders.add('🥚 Boil 2–3 eggs for tomorrow morning');
+  [...currentDay, rand(byType('breakfast')), rand(byType('lunch'))].forEach(meal=>{
+    const txt=(meal.n+' '+meal.i).toLowerCase();
+    for(const[k,v] of Object.entries(prepMap)) if(txt.includes(k)) v.forEach(r=>reminders.add(r));
+  });
+  document.getElementById('prepList').innerHTML=[...reminders].slice(0,5).map(r=>`<li>${r}</li>`).join('');
+}
+
+function swapMeal(idx){
+  const types=['breakfast','lunch','dinner','snack'];
+  currentDay[idx]=rand(byType(types[idx]));
+  generateDay();
+}
+
+// ── WEEK ───────────────────────────────────────────────────────────────────
+function generateWeek(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const todayIdx=((new Date().getDay())+6)%7;
+  document.getElementById('weekRow').innerHTML=days.map((day,i)=>{
+    const b=rand(byType('breakfast')),l=rand(byType('lunch')),d=rand(byType('dinner')),s=rand(byType('snack'));
+    const tp=b.p+l.p+d.p+s.p;
+    return `<div class="day-col ${i===todayIdx?'today':''}">
+      <div class="dc-head"><div class="dc-name">${day}</div>${i===todayIdx?'<div style="font-size:8px;color:var(--accent);font-weight:700">TODAY</div>':''}</div>
+      <div class="wm"><div class="wm-type">Breakfast</div><div class="wm-name">${b.n}</div></div>
+      <div class="wm"><div class="wm-type">Lunch</div><div class="wm-name">${l.n}</div></div>
+      <div class="wm"><div class="wm-type">Dinner</div><div class="wm-name">${d.n}</div></div>
+      <div class="wm"><div class="wm-type">Snack</div><div class="wm-name">${s.n}</div></div>
+      <div class="wm wm-p"><div class="wm-type" style="color:var(--accent)">Protein</div><div class="wm-name" style="color:var(--accent);font-family:'DM Mono',monospace;font-size:11px">${tp}g</div></div>
+    </div>`;
+  }).join('');
+}
+
+// ── BROWSE ─────────────────────────────────────────────────────────────────
+function setFilter(t,btn){
+  activeFilter=t;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBrowse();
+}
+
+function renderBrowse(){
+  const q=document.getElementById('searchQ').value.toLowerCase();
+  const filtered=meals.filter(m=>{
+    const matchType=activeFilter==='all'||m.t===activeFilter;
+    const matchQ=!q||m.n.toLowerCase().includes(q)||m.i.toLowerCase().includes(q);
+    return matchType&&matchQ;
+  });
+  document.getElementById('mealCount').textContent=`Showing ${filtered.length} meals`;
+  document.getElementById('browseGrid').innerHTML=filtered.map(m=>`
+    <div class="bcard">
+      <div><div class="bcard-name">${m.n}</div></div>
+      <div style="text-align:right"><span class="ppill t">⏱${m.m===0?'quick':m.m+'min'}</span></div>
+      <div class="bcard-ing">${m.i}</div>
+      <div class="bcard-pills">
+        <span class="type-badge ${m.t}">${m.t}</span>
+        <span class="ppill p">${m.p}g protein</span>
+        <span class="ppill c">${m.cal} kcal</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── GROCERY ────────────────────────────────────────────────────────────────
+function renderGrocery(){
+  document.getElementById('groceryList').innerHTML=grocery.map((cat,ci)=>`
+    <div class="gcard">
+      <div class="gcard-title">${cat.cat}</div>
+      ${cat.items.map((item,ii)=>`
+        <div class="gi" id="gi${ci}-${ii}">
+          <input type="checkbox" onchange="toggleGI('gi${ci}-${ii}',this)">
+          <span class="gi-name">${item.n}</span>
+          <span class="gi-qty">${item.q}</span>
+          <span class="gi-cost">${item.c}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function toggleGI(id,cb){
+  document.getElementById(id).classList.toggle('checked',cb.checked);
+}
+
+// ── NAV ────────────────────────────────────────────────────────────────────
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const now=new Date();
+document.getElementById('hdate').textContent=`${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+document.getElementById('psub').textContent=`${days[now.getDay()]} · 195 meals · ₹8,000/month · Induction-friendly`;
+
+// Show install banner on mobile browsers
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isAndroid=/android/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+if((isIOS||isAndroid)&&!isStandalone) document.getElementById('installBanner').style.display='flex';
+
+// PWA manifest injection
+const manifest={
+  name:'rotiplan',short_name:'rotiplan',
+  description:'Daily meal planner for Indian home cooking',
+  start_url:'.',display:'standalone',
+  background_color:'#F7F6F3',theme_color:'#2D6A4F',
+  orientation:'portrait',
+  icons:[
+    {src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFFUlEQVR4nO3dTXITSRSF0ZSjN8MAtgLrgPXgdeCt4AHLoQcdpm0hl+q/Kt89Z44tZb0vMyWC4NIO9vHr599HvwaO8/z4dDny9+/+yw08Q/YOYpdfZuiZY48YNv0FBp81bBnCJj/Y4LOFLUJY9QcafPawZgir/CCDzxHWCOFh6Q8w/BxljdlbFIDh52hLZ3DWEWLwOaM5V6LJJ4Dh56zmzOakAAw/Zzd1RkcHYPjpxZRZHRWA4ac3Y2d28deg0LO7Adj96dWY2R0MwPDTu3sz/G4Ahp8qhmbZZwCi3QzA7k817820E4BofwVg96eqW7PtBCDamwDs/lR3PeNOAKL9CcDuT4rXs+4EIJoAiPbQmusPeV5m3glANAEQTQBEu7j/k8wJQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARPvn6BeQ4uf3Hx+m/plP37782uK18D//IGYDc4Z9LFGsSwAr2HLg7xHEMgJY4MjBvyaEeQQw0ZmG/j1iGE8AI/Uw+NeEcJ8A7uhx8K8J4X3+HmBAheFvrc772IIT4IbKA+M0eMsJcKXy8LdW//1NJYBXUoYj5X2O4QrUsgci/UoUfwIkD39r3n90AOkP/0XyOsQGkPzQb0ldj8gAUh/2PYnrEhdA4kOeIm19ogJIe7hzJa1TVABwLSaApF1tDSnrFRFAysNcW8K6lQ8g4SFuqfr6lQ8AhpQOoPrutZfK61g2gMoP7QhV17NsADBGyQCq7lZHq7iuJQOAscoFUHGXOpNq61suAJhCAEQrFUC14/msKq1zqQBgqjIBVNqVelBlvcsEAHMIgGgCIFqJAKrcR3tTYd1LBABzCYBoAiCaAIjWfQAVPoj1rPf17z4AWEIARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQLTuA/j07cuvo19Dst7Xv/sAYAkBEE0ARBMA0UoE0PsHsV5VWPcSAcBcAiCaAIhWJoAK99GeVFnvMgHAHKUCqLIrnV2ldS4VAEwlAKKVC6DS8XxG1da3XAAwRckAqu1SZ1FxXUsGAGOVDaDibnWkqutZNoDW6j60vVVex9IBwD3lA6i8e+2h+vqVD6C1+g9xKwnrFhFAaxkPc00p6xUTANwSFUDKrrZU0jpFBdBa1sOdI2194gJoLe8hj5W4LpEBtJb5sIekrkdsAK3lPvRryesQHUBr2Q+/Ne//8vHr599Hv4iz+Pn9x4ejX8Ne0gf/RfwJ8FrKUKS8zzEEcKX6cFR/f1O5Ag2odCUy+Lc5AQZUGZoq72MLToCRejwNDP59ApiohxAM/ngCWOBMMRj6eQSwgiNDMPjLCGADWwZh4NclgJ3MicKwb08ARPP3AEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEenh+fLke/CDjC8+PTxQlANAEQTQBEe2jtv7vQ0S8E9vQy804AogmAaH8CcA0ixetZdwIQ7U0ATgGqu55xJwDR/grAKUBVt2bbCUC0mwE4BajmvZl2AhDt3QCcAlQxNMuDJ4AI6N29Gb57BRIBvRozuz4DEG1UAE4BejN2ZkefACKgF1NmddIVSASc3dQZnfwZQASc1ZzZXDTM/odJzmDJprzoWyCnAUdbOoOLvwYVAUdZY/ZWHV5XIvaw5qa7ye4tBLawxW1j0+uLEFjDltfsXe7vQmCOPT5f7v4BVgwM2ftLlcO/wRFEtqO/RfwXVW+3wZNqteAAAAAASUVORK5CYII=',sizes:'192x192',type:'image/png'},
+    {src:'data:image/png;base64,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',sizes:'512x512',type:'image/png'}
+  ]
+};
+const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+const murl=URL.createObjectURL(blob);
+const ml=document.createElement('link');
+ml.rel='manifest';ml.href=murl;
+document.head.appendChild(ml);
+
+// Service worker for offline
+if('serviceWorker' in navigator){
+  const sw=`
+    const CACHE='rotiplan-v1';
+    self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.add('/'))));
+    self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>new Response('Offline')))));
+  `;
+  const swBlob=new Blob([sw],{type:'text/javascript'});
+  const swUrl=URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl).catch(()=>{});
+}
+
+generateDay();
+generateWeek();
+renderBrowse();
+renderGrocery();
+</script>
+</body>
+</html>
